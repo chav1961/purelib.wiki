@@ -3,7 +3,7 @@ Pure Library project is a set fo useful classes I use in my own projects. To avo
 
 ## Java byte code assembler
 
-Java byte code assempler is a **chav1961.purelib.streams.char2byte.AsmWriter** class. It extends standard **java.io.Writer** class functionality and can be used as usual Writer stream:
+Java byte code assembler is a **chav1961.purelib.streams.char2byte.AsmWriter** class. It extends standard **java.io.Writer** class functionality and can be used as usual Writer stream:
 
 ````Java
 try(final ByteArrayOutputStream baos = new ByteArrayOutputStream();
