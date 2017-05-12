@@ -1,11 +1,24 @@
-# Библиотека purelib
-В процессе работы у каждого программиста понемногу накапливаются полезные наработки. В конце концов я решил выложить их в общий доступ - может быть, кому-то пригодятся.
+# Pure Library Home 
+Pure Library project is a set fo useful classes I use in my own projects. To avoid duplication of JavaDoc, Wiki contains only most important descriptions of Pure lubrary content.
 
-Нахлебавшись проблем на крупных проектах, с некоторых пор жестко придерживаюсь при написании кода двух концепций:
-* обратная совместимость (backward compatibility), доведенная до фанатизма
-* использование классов только стандартной поставки JRE (pure Java)
+## Java byte code assembler
 
-Обсуждать и доказывать их правильность не собираюсь - всяк волен поступать так, как считает нужным. В тех случаях когда без стороннего кода в тех или иных классах обойтись нельзя (т.е. Java получается не pure), буду выкладывать такие классы в другой проект <a href="https://github.com/chav1961/purelib.ext">purelib.ext</a>.
+Java byte code assempler is a **chav1961.purelib.streams.char2byte.AsmWriter** class. It extends standard **java.io.Writer** class functionality and can be used as usual Writer stream:
 
+````Java
+try(final ByteArrayOutputStream baos = new ByteArrayOutputStream();
+    final Writer wr = new AsmWriter(baos);) {
+		
+    wr.write(" 		 .package myPackage\n");
+    wr.write(" 		 .import myclasses.Class1\n");
+    wr.write("MyNewClass .class public extends java.swing.JPanel\n");
+    . . .    
+    wr.write("MyNewClass .end\n");
+    wr.flush();
+}
 
+````
 
+After writing all the class description to the AsmWriter, target byte stream will contain a Java class avccording to Java 1.7 specifications. You can pass content of the output stream to **ClassLoader.defineClass** method directly. This allow using Java byte code assembler anywhere in your programs without using specific libraries and specific software. Byte code assemply instructions and preudocommands are described here.
+
+Avoid using java.io.PrintWriter and java.io.PrintStream with chav1961.purelib.streams.char2byte.AsmWriter, because both this classes **suppress** I/O errors and you can loose any syntax exceptions in your assembler code.
