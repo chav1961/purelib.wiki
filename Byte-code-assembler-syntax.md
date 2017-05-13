@@ -11,8 +11,8 @@ Byte code assembler can contain as byte code command (according to Java byte cod
 Global pseudocommands are:
 
 * **.package** - describes package name for the given class
-* **.import** - import class desclarations
-* **.include** - include test from external URL
+* **.import** - import class definitions
+* **.include** - include any text from external URL
 * **.class** - caption of the class. This pseudocommand need be closed by **.end** pseudocommand
 * **.interface** - caption of the interface. This pseudocommand need be closed by **.end** pseudocommand
 
@@ -23,7 +23,7 @@ Global pseudocommands are:
 ```
 
 
-**.import** pseudocommand is anolog of the Java operator 'import' and has simirar format:
+**.import** pseudocommand is analog of the Java operator 'import' and has similar format:
 
 ```Java
         .import		java.util.List
@@ -32,10 +32,10 @@ Global pseudocommands are:
 
 Differ to Java 'import', you can not use wildcard '*' in the operand. When you use import for inner classes, you need use *effective* name of the class, i.e **mypackage.MyClass$MyInnerClass** instead of **mypackage.MyClass.MyInnerClass**. AsmWriter imports java.lang.Object, java.lang.String and java.lang.Throwable classes by default, any other classes need be *exclicitly* imported!
 
-**.include** pseudicimmand allow you to include any data in your class description from the external sources:
+**.include** pseudocommand allow you to include any data in your class description from the external sources:
 
 ```Java
-        .include	http://myassemblersite.ru/myassembler.ams
+        .include	http://myassembler.site.ru/myassembler.asm
 ```
 
 
@@ -49,9 +49,9 @@ MyClass	.class		public extends (java.util.ArrayList) implements (mypackage.Inter
 MyClass	.end        
 
 ```
-Any valid Java class modifiers can be used. Order of the options is not signigicant. Brackets are mandatory part of syntax. If the class extends java.lang.Object class, **extends(...)** can be optional. If the class not implements any interfaces, **implements(...)** can be optional.
+Any valid Java class modifiers can be used. Order of the options is not signigicant. Brackets are mandatory part of syntax. If the class extends java.lang.Object class, **extends(...)** can be optional. If the class not implements any interfaces, **implements(...)** can be optional. **.interface** pseudocommand is similar to class, but *implements* clause is missing, and *extends* clause supports list of interfaces.
 
-The **.class** pseudocommand can be used exactly once in every AmsWriter instance. To define next class, create new AsmWriter instance
+The **.class** / **.interface** pseudocommand can be used exactly once in every AmsWriter instance. To define next class, create new AsmWriter instance
 
 ### Class-level pseudocommands
 
@@ -68,10 +68,9 @@ They can be used inside **.class** / **.end** pseudocommand pair only.
 MyField1	.field	double public static
 MyField2	.field	mypackage.myClass4Field public transient
             .  .  .
-
 ```
 
-The same first option is a field type (primitive or referenced). Any class references need be explicitly imported by **.import** pseudocommand. Tail ot the description are any Java modifiers valid to use with the fields.
+The same first option is a field *type* (primitive or referenced). Any class references need be explicitly imported by **.import** pseudocommand. Tail ot the description are any Java modifiers valid to use with the fields.
 
 **.method** pseudocommand is analog of the Java method description:
 
@@ -79,10 +78,9 @@ The same first option is a field type (primitive or referenced). Any class refer
 MyMethod	.method	java.lang.String public final throws (java.lang.IOException, myPackage.MyException)
             .  .  .
 MyMethod	.end            
-  
 ```
 
-The same first option is a method return type (include **void** type). Any class references need be explicitly imported by **.import** pseudocommand. Tail ot the description are any Java modifiers valid to use with the methods. IF methods throws no exception, throws can be optional.
+The same first option is a method return type (include **void** type). Any class references need be explicitly imported by **.import** pseudocommand. Tail ot the description are any Java modifiers valid to use with the methods. If the methods throws no exception, **throws** clause can be optional.
 
 ### Method-level pseudocommands
 
@@ -94,7 +92,7 @@ The same first option is a method return type (include **void** type). Any class
 
 They can be used inside **.method** / **.end** pseudocommand pair only.
 
-The first two pseudocommands requires predefined order to use:
+The first three pseudocommands requires predefined order to use:
 
 ```Java
 MyMethod	.method	. . .
@@ -111,6 +109,8 @@ MyMethod	.end
 **.var** pseudocommand describae local variable of the method. It's format is similar to **.parameter** pseudocommand.
 
 **.stack** pseudocommand desribes size of stack cadre (according to Java class file specifications). This pseudocommand splits method 'header' and method 'body'. No one byte code command can me appeared before **.stack** pseudocommand.
+
+If you describe method in the **.interface**, don't use neither **.stack** pseudocommand nor any data after it.
 
 Other pseudocommand can be used only after **.stack** pseudocommand. Any of them can have **label**. Label, instead of class, fields and method names, need be terminated with colon **(:)**. **.begin** pseudocommand uses in pair to **.end** pseudocommand to describe *local* block inside java byte code:
 
