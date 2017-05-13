@@ -11,7 +11,7 @@ try(final ByteArrayOutputStream baos = new ByteArrayOutputStream();
 		
     wr.write(" 		 .package myPackage\n");
     wr.write(" 		 .import myclasses.Class1\n");
-    wr.write("MyNewClass .class public extends java.swing.JPanel\n");
+    wr.write("MyNewClass .class public extends (myclasses.Class1)\n");
     . . .    
     wr.write("MyNewClass .end\n");
     wr.flush();
