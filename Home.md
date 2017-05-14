@@ -124,10 +124,9 @@ When you use only public classes and fields for deserialization (**true** parame
 
 # Console command manager
 
-Console applications are not a popular theme now, but sometimes you need implementation of console command processor. The **chav1961.purelib.basic.ConsoleCommandManager** class allow you to simplify ths task. You can *deploy* to it any specially annotated classes. Accrding to it's annotations, console command manager will parse console input, find appropriative class and method to process command typed, prepare parameters for it and call this method by reflection. This is a fragment from command manager JUnit test:
+Console applications are not a popular theme now, but sometimes you need implementation of console command processor. The **chav1961.purelib.basic.ConsoleCommandManager** class allow you to simplify this task. You can *deploy* to it any specially annotated classes. According to it's annotations, console command manager parse console input, find appropriative class and method to process command typed, prepare parameters for it and call this method by reflection. This is a fragment from command manager JUnit test:
 
 ```Java
-
 @ConsoleCommandPrefix("exec")
 class PseudoCommandProcessor {
 	public PseudoCommandProcessor(){}
@@ -145,9 +144,7 @@ class PseudoCommandProcessor {
 		return String.valueOf(start);
 	}
 }
-
     .  .  .
-
     try(final ConsoleManagerInterface cmi = new ConsoleCommandManager()) {
 	final PseudoCommandProcessor proc = new PseudoCommandProcessor();
 			
