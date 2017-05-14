@@ -3,7 +3,7 @@ Pure Library project is a set fo useful classes I use in my own projects. To avo
 
 * [Java byte code assembler](https://github.com/chav1961/purelib/wiki#java-byte-code-assembler)
 * [File system interface](https://github.com/chav1961/purelib/wiki#file-system-interface)
-* [SAX-styled JSON parser](https://github.com/chav1961/purelib/wiki#sax-styled-json-parser)
+* [SAX-styled JSON parser and deserializator](https://github.com/chav1961/purelib/wiki#sax-styled-json-parser-and-deserializator)
 
 ## Java byte code assembler
 
@@ -74,7 +74,7 @@ Example of using file system see below:
 ```
 This example copies content from two remote servers to the target server. Pay attention, that File system interface extends Closeable interface, so you can use it in the **try-with-resource**.
 
-# SAX-styled JSON parser
+# SAX-styled JSON parser and deserializator
 
 SAX-xtyle JSON parser supports quick parsing of the JSON in the XML SAX style. SAX-styled JSON parser is a **chav1961.purelib.streams.JsonSaxParser** class. You can pass any implementation of the **chav1961.purelib.streams.interfaces.JsonSaxHandler** interface to it and get *events* from JSON parsed (start document, end document, start name, start object, value and so on). It simpifies the JSON parsing in many cases. This is an example of 'dummy' parsing:
 
