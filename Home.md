@@ -3,6 +3,7 @@ Pure Library project is a set fo useful classes I use in my own projects. To avo
 
 * [Java byte code assembler](https://github.com/chav1961/purelib/wiki#java-byte-code-assembler)
 * [File system interface](https://github.com/chav1961/purelib/wiki#file-system-interface)
+* [SAX-styled JSON parser](https://github.com/chav1961/purelib/wiki#sax-styled-json-parser)
 
 ## Java byte code assembler
 
@@ -73,3 +74,49 @@ Example of using file system see below:
 ```
 This example copies content from two remote servers to the target server. Pay attention, that File system interface extends Closeable interface, so you can use it in the **try-with-resource**.
 
+# SAX-styled JSON parser
+
+SAX-xtyle JSON parser supports quick parsing of the JSON in the XML SAX style. SAX-styled JSON parser is a **chav1961.purelib.streams.JsonSaxParser** class. You can pass any implementation of the **chav1961.purelib.streams.interfaces.JsonSaxHandler** interface to it and get *events* from JSON parsed (start document, end document, start name, start object, value and so on). It simpifies the JSON parsing in many cases. This is an example of 'dummy' parsing:
+
+```Java
+    final JsonSaxHandler jch = new JsonSaxHandler(){
+				@Override public void startDoc() {}
+				@Override public void endDoc() {}
+				@Override public void startObj() {}
+				@Override public void endObj() {}
+				@Override public void startArr() {}
+				@Override public void endArr() {}
+				@Override public void startName(char[] data, int from, int len) {}
+				@Override public void startName(String name) {}
+				@Override public void startName(long id) {}
+				@Override public void endName() {}
+				@Override public void startIndex(int index) {}
+				@Override public void endIndex() {}
+				@Override public void value(char[] data, int from, int len) {}
+				@Override public void value(String data) {}
+				@Override public void value(long data) {}
+				@Override public void value(double data) {}
+				@Override public void value(boolean data) {}
+				@Override public void value() {}
+			};
+    final JsonSaxParser jcp = new JsonSaxParser(jch);
+		
+    try(final InputStream	is = new FileInputStream("./myfile.json");
+	final Reader		rdr = new InputStreamReader(is)) {
+			
+	jcp.parse(rdr);
+    }
+```
+
+The Pure Library also contains a special factory class **chav1961.purelib.streams.JsonSaxHandlerFactory** that allow you build the **chav1961.purelib.streams.interfaces.JsonSaxHandler** implementation for automatic *deserialization* JSON content into any Java class you wish:
+
+```Java
+    final JsonSaxDeserializer<MyClass> mc = JsonSaxHandlerFactory.buildDeserializer(MyClass.class,true);
+    final JsonSaxParser p = new JsonSaxParser(mc);
+    .  .  .
+    p.parse(...);
+    final MyClass ready = mc.getInstance();
+    .  .  .
+```
+
+When you use only public classes and fields for deserialization (**true** parameter in the first line of the example), JsonSaxHandlerFactory builds a special internal class (by [Byte code assembler](https://github.com/chav1961/purelib/wiki#java-byte-code-assembler)) to avoid any reflections in the parsing. This is strongly **speeds up** deserialization performance.
