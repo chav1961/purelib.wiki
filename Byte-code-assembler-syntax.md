@@ -8,8 +8,6 @@ Content of the page:
 
 * [Commands by categories](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-by-categories)
 
-***
-
 ## Pseudocommands
 
 Byte code assembler can contain as byte code commands (according to [Java Virtual Machine Instruction Set](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-6.html)), so a set of **pseudocommands**. The complete list of this see below.
@@ -168,8 +166,6 @@ Command-level pseudocommands are:
 * **.default** - describes default label for **lookupswitch** and **tableswitch** commands
 
 This pseudocommands are used with conjunction of **lookupswitch** and **tableswitch** byte code commands only (see description below).
-
-***
 
 ## Commands by categories
 
