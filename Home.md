@@ -134,8 +134,8 @@ class PseudoCommandProcessor {
 	
 	@ConsoleCommand(template="exec ${start} <{+${add}|-${sub}}>... ?",help="Calculate simple arithmetic expression. Use exec NNN {+|-} NNN... ? to calculate sum")
 	public String addition(@ConsoleCommandParameter(name="start") int start
-						 , @ConsoleCommandParameter(name="add") final  int[] additions
-						 , @ConsoleCommandParameter(name="sub") int[] substractions) {
+			 , @ConsoleCommandParameter(name="add") final  int[] additions
+			 , @ConsoleCommandParameter(name="sub") final int[] substractions) {
 		for (int item : additions) {
 			start += item;
 		}
