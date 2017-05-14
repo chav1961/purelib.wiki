@@ -5,31 +5,34 @@ Byte code assembler supports all byte code command set except **invokedynamic** 
 Content of the page:
 
 * [Pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#pseudocommands)
-1 [Global pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#global-pseudocommands)
 
-2 [Class-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#class-level-pseudocommands)
+* [Global pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#global-pseudocommands)
 
-3 [Method-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#method-level-pseudocommands)
+* [Class-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#class-level-pseudocommands)
 
-4 [Command-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#command-level-pseudocommands)
+* [Method-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#method-level-pseudocommands)
+
+* [Command-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#command-level-pseudocommands)
 
 * [Commands by categories](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-by-categories)
 
-** [Commands without parameters](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-without-parameters)
+* [Commands without parameters](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-without-parameters)
 
-** [Commands with integer parameter](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-integer-parameter)
+* [Commands with integer parameter](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-integer-parameter)
 
-** [Commands with class reference](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-class-reference)
+* [Commands with class reference](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-class-reference)
 
-** [Commands with field reference](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-field-reference)
+* [Commands with field reference](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-field-reference)
 
-** [Jumps](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#jumps)
+* [Jumps](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#jumps)
 
-** [Invocations](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#invocations)
+* [Invocations](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#invocations)
 
-** [Commands with two arguments](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-two-arguments)
+* [Commands with two arguments](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-two-arguments)
 
-** [Variable-length commands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#variable-length-commands)
+* [Variable-length commands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#variable-length-commands)
+
+***
 
 ## Pseudocommands
 
@@ -175,6 +178,10 @@ Classes in the catch need be explicitly imported by **.import** pseudocommand. *
 * **.default** - describes default label for **lookupswitch** and **tableswitch** commands
 
 This pseudocommands are used with conjunction of **lookupswitch** and **tableswitch** byte code commands only (see description below).
+
+
+***
+
 
 ## Commands by categories
 
