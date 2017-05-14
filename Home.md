@@ -1,5 +1,8 @@
 # Pure Library Home 
-Pure Library project is a set fo useful classes I use in my own projects. To avoid duplication of JavaDoc, Wiki contains only most important descriptions of Pure lubrary content.
+Pure Library project is a set fo useful classes I use in my own projects. To avoid duplication of JavaDoc, Wiki contains only most important descriptions of Pure lubrary content. They are:
+
+* Java byte code assembler
+* File system interface
 
 ## Java byte code assembler
 
@@ -22,3 +25,51 @@ try(final ByteArrayOutputStream baos = new ByteArrayOutputStream();
 After writing all the class description to the AsmWriter, target byte stream will contain a Java class according to Java 1.7 specifications. You can pass content of the output stream into the **ClassLoader.defineClass** method directly. This ability allow you to use Java byte code assembler anywhere in your programs without using specific libraries and learning specific software. Available byte code assembly instructions and preudocommands are described [here](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax).
 
 Avoid using of java.io.PrintWriter and java.io.PrintStream with chav1961.purelib.streams.char2byte.AsmWriter, because both of these classes **suppress** I/O errors and you can loose any syntax exceptions in your assembler code (syntax exceptions in this byte code assembler are children of the java.io.IOException).
+
+# File system interface
+
+Functionality of the file system interface is similar to Java 1.7 file system concepts, but it extends this concept to many others implementations. Java 1.7 file system functionality can be directly accessed from this file system interface (see the second line in example below). 
+
+Important future of the file system interface is an ability to **mount** one file system inside another. This ability is similar to Linux **mount** console command fuctionality. You can build a *heterogenous* file system in your program anr transparently use it in your applications.
+
+File system interface in the Pure Library contains two public entites:
+
+* chav1961.purelib.fsys.interfaces.FileSystemInterface interface
+* chav1961.purelib.fsys.FileSystemFactory class
+
+**FileSystemFactory** class is a factory to get access to different implementation of the **FileSystemInterface** interface. It has a set of static methods **createFileSystem(...)**:
+
+```Java
+    final FileSystemInterface fsi1 = FileSystemFactory.createFileSystem(URI.create("file:./mydirectory"));
+    final FileSystemInterface fsi2 = FileSystemFactory.createFileSystem(URI.create("fsys:./myJar.jar"));
+    final FileSystemInterface fsi3 = FileSystemFactory.createFileSystem(URI.create("xmlReadOnly:./myXML.xml"));
+    final FileSystemInterface fsi4 = FileSystemFactory.createFileSystem(URI.create("rmi://myServer:12345/myRMIFileSystem"));
+    final FileSystemInterface fsi5 = FileSystemFactory.createFileSystem(URI.create("csvdb:jdbc:postgresql://myServer:5432/postgres?user=myUser&passwd=myPasswd"));
+```
+Pure library contains only five implementations of the interface now:
+
+* file-based implemetation (URI scheme 'file')
+* Java 1.7. file-system-based implemetation (URI scheme 'fsys')
+* XML content-based implementation (URI scheme 'xmlReadOnly')
+* RMI-based implementation (URI scheme 'rmi')
+* database content-based implementation (URI scheme 'csvdb')
+
+My project [Pure Library Extensions](https://github.com/chav1961/purelib.ext) will contain a much more implementations (SVN, Git, Amazon S3, WebDav etc) because it has no restruction of **purity** for it's code. Every implementation connects to JVM by standard [Java SPI](http://docs.oracle.com/javase/tutorial/sound/SPI-intro.html) protocol, file name for this protocol is **META-INF/services/chav1961.purelib.fsys.interfaces.FileSystemInterface**.
+
+Example of using file system see below:
+
+```Java
+    try(final FileSystemInterface fsRoot = FileSystemFactory.createFileSystem(URI.create("file:./"));
+        final FileSystemInterface fsi1 = FileSystemFactory.createFileSystem(URI.create("rmi://server1:12345/myRMIFileSystem"));
+        final FileSystemInterface fsi2 = FileSystemFactory.createFileSystem(URI.create("rmi://server2:12345/myRMIFileSystem"));
+        final FileSystemInterface fsiTo = FileSystemFactory.createFileSystem(URI.create("rmi://server3:12345/myRMIFileSystem"))) {
+
+        fsRoot.open("/content/fromServer1").mkDir().mount(fsi1).open("/content/fromServer2").mkDir().mount(fsi2).open("/content")
+              .copy(fsiTo.open('/content').mkDir()).open("/content/fromServer1").unmount();
+        fsRoot.delete().open("/content/fromServer2").unmount();
+        fsRoot.delete();
+    }
+
+```
+This example copies content from two remote servers to the target server. Pay attention, that File system interface extends Closeable interface, so you can use it in the **try-with-resource**.
+
