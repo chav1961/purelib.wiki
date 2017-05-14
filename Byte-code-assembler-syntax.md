@@ -4,20 +4,33 @@ Byte code assembler supports all byte code command set except **invokedynamic** 
 
 Content of the page:
 
-* Pseudocommands
-** Global pseudocommands
-** Class-level pseudocommands
-** Method-level pseudocommands
-** Command-level pseudocommands
-* Commands by categories
-** Commands without parameters
-** Commands with integer parameter
-** Commands with class reference
-** Commands with field reference
-** Jumps
-** Invocations
-** Commands with two arguments
-** Variable-length commands
+* [Pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#pseudocommands)
+
+** [Global pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#global-pseudocommands)
+
+** [Class-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#class-level-pseudocommands)
+
+** [Method-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#method-level-pseudocommands)
+
+** [Command-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#command-level-pseudocommands)
+
+* [Commands by categories](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-by-categories)
+
+** [Commands without parameters](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-without-parameters)
+
+** [Commands with integer parameter](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-integer-parameter)
+
+** [Commands with class reference](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-class-reference)
+
+** [Commands with field reference](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-field-reference)
+
+** [Jumps](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#jumps)
+
+** [Invocations](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#invocations)
+
+** [Commands with two arguments](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-two-arguments)
+
+** [Variable-length commands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#variable-length-commands)
 
 ## Pseudocommands
 
