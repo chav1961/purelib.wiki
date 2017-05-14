@@ -1,8 +1,8 @@
 # Pure Library Home 
 Pure Library project is a set fo useful classes I use in my own projects. To avoid duplication of JavaDoc, Wiki contains only most important descriptions of Pure lubrary content. They are:
 
-* Java byte code assembler
-* File system interface
+* [Java byte code assembler](https://github.com/chav1961/purelib/wiki#java-byte-code-assembler)
+* [File system interface](https://github.com/chav1961/purelib/wiki#file-system-interface)
 
 ## Java byte code assembler
 
