@@ -102,6 +102,8 @@ The same first option is a method return type (include **void** type). Any class
 
 ### Method-level pseudocommands
 
+Method-level pseudocommands are:
+
 * **.parameter** - describes method parameter
 * **.var** - describes local variable of the method
 * **.stack** - describes stack size of the method
@@ -161,13 +163,13 @@ Classes in the catch need be explicitly imported by **.import** pseudocommand. *
 
 ### Command-level pseudocommands
 
+Command-level pseudocommands are:
+
 * **.default** - describes default label for **lookupswitch** and **tableswitch** commands
 
 This pseudocommands are used with conjunction of **lookupswitch** and **tableswitch** byte code commands only (see description below).
 
-
 ***
-
 
 ## Commands by categories
 
@@ -455,7 +457,7 @@ Commands need have one qualified method name parameter with it's signature. Owne
     invokespecial	java.lang.IllegalArgumentException.IllegalArgumentException()V
 ```
 
-Calling constructors make as the second line of this example. Calling methods of the class is buildin now can be types in the *short* form, i.e. **invokevirtual myMethod(Ljava/lang/Object;)J**
+Calling constructors make as the second line of this example. Calling methods of the class is building now can be typed in the *short* form, i.e. **invokevirtual myMethod(Ljava/lang/Object;)J**
 
 ### Commands with two arguments
 
@@ -478,7 +480,7 @@ The complete list of the commands is:
 * llokupswitch
 * tableswitch
 
-Both of these commands need variable parameters, so assebmler supports a special format for them:
+Both of these commands need variable parameters, so assembler supports a special format for them:
 
 ```Java
         lookupswitch
@@ -496,7 +498,7 @@ Both of these commands need variable parameters, so assebmler supports a special
         .end
 ```
 
-Every command starts a list of pairs *value*-->*jump*. Value can be any constant expression, jump - any existent label n the method. **.default** pseudocommand is similag to 'default' option in the Java 'switch' operator, but it is **mandatory** in the assembler! Empty pairs list produces an assembler error. Values and labels in the list not required any ordering.
+Every command starts a list of pairs *value*-->*jump*. Value can be any constant expression, jump - any existent label n the method. **.default** pseudocommand is similar to 'default' option in the Java 'switch' operator, but it is **mandatory** in the assembler! Empty pairs list produces an assembler error. Values and labels in the list not require any ordering.
 
 
 
