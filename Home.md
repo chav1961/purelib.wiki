@@ -4,6 +4,7 @@ Pure Library project is a set fo useful classes I use in my own projects. To avo
 * [Java byte code assembler](https://github.com/chav1961/purelib/wiki#java-byte-code-assembler)
 * [File system interface](https://github.com/chav1961/purelib/wiki#file-system-interface)
 * [SAX-styled JSON parser and deserializator](https://github.com/chav1961/purelib/wiki#sax-styled-json-parser-and-deserializator)
+* [Console command manager](https://github.com/chav1961/purelib/wiki#console-command-manager)
 
 ## Java byte code assembler
 
@@ -120,3 +121,41 @@ The Pure Library also contains a special factory class **chav1961.purelib.stream
 ```
 
 When you use only public classes and fields for deserialization (**true** parameter in the first line of the example), JsonSaxHandlerFactory builds a special internal class (by [Byte code assembler](https://github.com/chav1961/purelib/wiki#java-byte-code-assembler)) to avoid any reflections in the parsing. This is strongly **speeds up** deserialization performance.
+
+# Console command manager
+
+Console applications are not a popular theme now, but sometimes you need implementation of console command processor. The **chav1961.purelib.basic.ConsoleCommandManager** class allow you to simplify ths task. You can *deploy* to it any specially annotated classes. Accrding to it's annotations, console command manager will parse console input, find appropriative class and method to process command typed, prepare parameters for it and call this method by reflection. This is a fragment from command manager JUnit test:
+
+```Java
+
+@ConsoleCommandPrefix("exec")
+class PseudoCommandProcessor {
+	public PseudoCommandProcessor(){}
+	
+	@ConsoleCommand(template="exec ${start} <{+${add}|-${sub}}>... ?",help="Calculate simple arithmetic expression. Use exec NNN {+|-} NNN... ? to calculate sum")
+	public String addition(@ConsoleCommandParameter(name="start") int start
+						 , @ConsoleCommandParameter(name="add") final  int[] additions
+						 , @ConsoleCommandParameter(name="sub") int[] substractions) {
+		for (int item : additions) {
+			start += item;
+		}
+		for (int item : substractions) {
+			start -= item;
+		}
+		return String.valueOf(start);
+	}
+}
+
+    .  .  .
+
+    try(final ConsoleManagerInterface cmi = new ConsoleCommandManager()) {
+	final PseudoCommandProcessor proc = new PseudoCommandProcessor();
+			
+	cmi.deploy(proc);
+	.  .  .		
+	Assert.assertEquals(cmi.processCmd("exec 2 + 3 - 4 + 5 ?"),"6");
+	.  .  .
+	cmi.undeploy(proc);
+    }
+    .  .  .	
+```
