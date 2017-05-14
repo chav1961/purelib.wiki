@@ -6,6 +6,16 @@ Content of the page:
 
 * [Pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#pseudocommands)
 
+* [Commands by categories](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-by-categories)
+
+***
+
+## Pseudocommands
+
+Byte code assembler can contain as byte code commands (according to [Java Virtual Machine Instruction Set](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-6.html)), so a set of **pseudocommands**. The complete list of this see below.
+
+Content of this part:
+
 * [Global pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#global-pseudocommands)
 
 * [Class-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#class-level-pseudocommands)
@@ -13,30 +23,6 @@ Content of the page:
 * [Method-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#method-level-pseudocommands)
 
 * [Command-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#command-level-pseudocommands)
-
-* [Commands by categories](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-by-categories)
-
-* [Commands without parameters](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-without-parameters)
-
-* [Commands with integer parameter](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-integer-parameter)
-
-* [Commands with class reference](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-class-reference)
-
-* [Commands with field reference](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-field-reference)
-
-* [Jumps](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#jumps)
-
-* [Invocations](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#invocations)
-
-* [Commands with two arguments](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-two-arguments)
-
-* [Variable-length commands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#variable-length-commands)
-
-***
-
-## Pseudocommands
-
-Byte code assembler can contain as byte code commands (according to [Java Virtual Machine Instruction Set](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-6.html)), so a set of **pseudocommands**. The complete list of this see below.
 
 ### Global pseudocommands
 
@@ -186,6 +172,24 @@ This pseudocommands are used with conjunction of **lookupswitch** and **tableswi
 ## Commands by categories
 
 Byte code commands mnemonic are the same as in the Java byte code specifications. Any commands can be marked by label, terminated by colon(:). Semantic of the commands see Java byte code specification.
+
+Content of this part:
+
+* [Commands without parameters](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-without-parameters)
+
+* [Commands with integer parameter](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-integer-parameter)
+
+* [Commands with class reference](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-class-reference)
+
+* [Commands with field reference](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-field-reference)
+
+* [Jumps](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#jumps)
+
+* [Invocations](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#invocations)
+
+* [Commands with two arguments](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-with-two-arguments)
+
+* [Variable-length commands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#variable-length-commands)
 
 ### Commands without parameters
 
