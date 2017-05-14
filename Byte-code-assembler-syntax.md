@@ -2,9 +2,26 @@
 
 Byte code assembler supports all byte code command set except **invokedynamic** and **wide** commands. I have no plans to support the **invokedynamic** in the future, but **wide** command will be supported in the next release. Every AsmWriter stream builds exactly one class at the time. To build next class, create new instance of the AsmWriter.
 
+Content of the page:
+
+* Pseudocommands
+** Global pseudocommands
+** Class-level pseudocommands
+** Method-level pseudocommands
+** Command-level pseudocommands
+* Commands by categories
+** Commands without parameters
+** Commands with integer parameter
+** Commands with class reference
+** Commands with field reference
+** Jumps
+** Invocations
+** Commands with two arguments
+** Variable-length commands
+
 ## Pseudocommands
 
-Byte code assembler can contain as byte code command (according to Java byte code specifications), so a set of **pseudocommands**. The complete list of this see below.
+Byte code assembler can contain as byte code commands (according to [Java Virtual Machine Instruction Set](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-6.html)), so a set of **pseudocommands**. The complete list of this see below.
 
 ### Global pseudocommands
 
@@ -106,13 +123,13 @@ MyMethod	.end
 
 **.parameter** pseudocommand describes method parameter. If the method has no parameters, it is optional. Format of the **.parameter** pseudocommand is the same as **.field** one, but modifiers list restricted by Java **final** modifier only.
 
-**.var** pseudocommand describae local variable of the method. It's format is similar to **.parameter** pseudocommand.
+**.var** pseudocommand describes local variable of the method. It's format is similar to **.parameter** pseudocommand.
 
-**.stack** pseudocommand desribes size of stack cadre (according to Java class file specifications). This pseudocommand splits method 'header' and method 'body'. No one byte code command can me appeared before **.stack** pseudocommand.
+**.stack** pseudocommand describes size of stack cadre (according to Java class file specifications). This pseudocommand splits method 'header' and method 'body'. No one byte code command can be appeared before **.stack** pseudocommand.
 
 If you describe method in the **.interface**, don't use neither **.stack** pseudocommand nor any data after it.
 
-Other pseudocommand can be used only after **.stack** pseudocommand. Any of them can have **label**. Label, instead of class, fields and method names, need be terminated with colon **(:)**. **.begin** pseudocommand uses in pair to **.end** pseudocommand to describe *local* block inside java byte code:
+Other pseudocommands can be used only after **.stack** pseudocommand. Any of them can have **label**. Label, instead of class, fields and method names, need be terminated with colon **(:)**. **.begin** pseudocommand uses in pair to **.end** pseudocommand to describe *local* block inside java byte code:
 
 ```Java
         	.begin
@@ -139,7 +156,7 @@ Dont use **.begin** / **.end** pairs, if you don't need new local variables for 
                 .endtry
 ```
                 
-Classes in the catch need be explicitly imported by **.import** pseudocommand. **.catch** without parameters is equal to Java 'finally' block. Sequential catches are equals to Java 'catch(...|...|...)' statement. Assembler **not** produces any logic to guarantee, that you program jumps inside the 'finally' catch and outside it, you need it by your hands :-). Java compiler supports 'finally' logic by internal duplication it's code for successful, catched and uncatched results!
+Classes in the catch need be explicitly imported by **.import** pseudocommand. **.catch** without parameters is equal to Java 'finally' block. Sequential catches are equals to Java 'catch(...|...|...)' statement. Assembler **not** produces any logic to guarantee, that you program jumps inside the 'finally' catch and outside it, you need it by your hands :-). Java compiler, for example, supports 'finally' logic by duplication it's code for successful, catched and uncatched results!
 
 ### Command-level pseudocommands
 
@@ -147,9 +164,9 @@ Classes in the catch need be explicitly imported by **.import** pseudocommand. *
 
 This pseudocommands are used with conjunction of **lookupswitch** and **tableswitch** byte code commands only (see description below).
 
-## Commands by categoiries
+## Commands by categories
 
-Byte code ommands mnemonic are the same as in the Java byte code specifications. Any commands can be marked by label, terminated by colon(:). Semantic of the commands see Java byte code specification.
+Byte code commands mnemonic are the same as in the Java byte code specifications. Any commands can be marked by label, terminated by colon(:). Semantic of the commands see Java byte code specification.
 
 ### Commands without parameters
 
@@ -362,9 +379,7 @@ Commands need have one qualified field name parameter. Owner class for this fiel
     getfield	mypackage.myClass.myField1
     putstatic	mypackage.MyClass.muField2
 ```
-    
 Using fields of the class is building now can be typed in the *short* form, i.e **getfield myField**
-
 
 ### Jumps
 
@@ -400,11 +415,9 @@ L1: . . .
 L2: . . .
 ```    
 
-
 ### Invocations
 
 The complete list of the commands is:
-
 
 * invokedynamic - **not** supported and will not be supported
 * invokeinterface
@@ -434,7 +447,6 @@ The first argument of the command need be class name (for the **multianewarray**
     multianewrray	java.lang.String,2
     iinc		var1,5
 ```
-    
 
 ### Variable-length commands
 
