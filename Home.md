@@ -25,7 +25,7 @@ try(final ByteArrayOutputStream baos = new ByteArrayOutputStream();
 
 After writing all the class description to the AsmWriter, target byte stream will contain valid Java class according to [Java 1.7](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-4.html) specifications. You can pass content of the output stream into the **ClassLoader.defineClass** method directly. This ability allow you to use Java byte code assembler anywhere in your programs without using specific libraries and learning specific software. Available byte code assembly instructions and preudocommands are described [here](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax).
 
-Avoid using of java.io.PrintWriter and java.io.PrintStream with chav1961.purelib.streams.char2byte.AsmWriter, because both of these classes **suppress** I/O errors and you can loose any syntax exceptions in your assembler code (syntax exceptions in this byte code assembler are children of the java.io.IOException).
+**Avoid** using of java.io.PrintWriter and java.io.PrintStream with chav1961.purelib.streams.char2byte.AsmWriter, because both of these classes **suppress** I/O errors and you can loose any syntax exceptions in your assembler code (syntax exceptions in this byte code assembler are children of the java.io.IOException).
 
 # File system interface
 
