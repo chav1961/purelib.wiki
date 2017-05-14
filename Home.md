@@ -159,4 +159,6 @@ class PseudoCommandProcessor {
     }
     .  .  .	
 ```
+Source of the console commands can be either console reader (for example, System.in), or usual string, so you can use console command manager not only for processing console input. 
+
 Pay attention, that **chav1961.purelib.basic.ConsoleCommandManager** implements java.lang.AutoCloseable interface, so you can use it in the **try-with-resource**
