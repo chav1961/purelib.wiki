@@ -159,3 +159,4 @@ class PseudoCommandProcessor {
     }
     .  .  .	
 ```
+Note, that **chav1961.purelib.basic.ConsoleCommandManager** implements java.lang.AutoCloseable interface, so you can use it in the **try-with-resource**
