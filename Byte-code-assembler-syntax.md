@@ -5,14 +5,13 @@ Byte code assembler supports all byte code command set except **invokedynamic** 
 Content of the page:
 
 * [Pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#pseudocommands)
+1 [Global pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#global-pseudocommands)
 
-** [Global pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#global-pseudocommands)
+2 [Class-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#class-level-pseudocommands)
 
-** [Class-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#class-level-pseudocommands)
+3 [Method-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#method-level-pseudocommands)
 
-** [Method-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#method-level-pseudocommands)
-
-** [Command-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#command-level-pseudocommands)
+4 [Command-level pseudocommands](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#command-level-pseudocommands)
 
 * [Commands by categories](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax#commands-by-categories)
 
