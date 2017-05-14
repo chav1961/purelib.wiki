@@ -171,7 +171,7 @@ This pseudocommands are used with conjunction of **lookupswitch** and **tableswi
 
 ## Commands by categories
 
-Byte code commands mnemonic are the same as in the Java byte code specifications. Any commands can be marked by label, terminated by colon(:). Semantic of the commands see Java byte code specification.
+Byte code commands mnemonic are the same as in the Java byte code specifications. Any commands can be marked by label, terminated by colon(:). Semantic of the commands see [Java Virtual Machine Instruction Set](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-6.html).
 
 Content of this part:
 
