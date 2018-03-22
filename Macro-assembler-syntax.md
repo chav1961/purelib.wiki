@@ -9,7 +9,7 @@ in this implementation of the macro language are strongly typed.
 Syntax of the macro language is line-oriented. Every macro operator occupies own separate line in the input stream.
 A set of macro operators is:
 * [.macro](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#macro-operator) - macro description (the same first operator in the macro)
-* [.local](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#local-_operator) - local macro variable definition
+* [.local](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#local-operator) - local macro variable definition
 * [.set](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#set-operator) - macro assignment operator
 * [.if/.elseif/.else/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#if-operator) - conditionals
 * [.while/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#while-operator) and [.for/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#for-operator) - loops
