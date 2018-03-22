@@ -125,7 +125,8 @@ Letter means:
 
 Complete built-in function list is:
 
-|=function |= result type |= comment |
+| function | result type | comment |
+| -------- | ----------- | ------- |
 | exists(X) | B | test existent of any value for the variable and parameters only. Any other expression types always return true |
 | int(X) | I | convert expression to integer |
 | real(X) | R | convert expression to real |
