@@ -31,8 +31,8 @@ try(final ByteArrayOutputStream baos = new ByteArrayOutputStream();
 After writing all the class description to the AsmWriter, target byte stream will contain valid Java class file according to [Java 1.7](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-4.html) specifications. You can pass content of the output stream into the **ClassLoader.defineClass** method directly. This ability allow you to use Java byte code assembler anywhere in your programs without using specific libraries and learning specific software. Available byte code assembly instructions and preudocommands are described [here](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax).
 
 Since 0.0.2 you can use a set of automation to simpify byte code assembler writing:
-* macro assembler (new operator .macro in the input stream)
-* AssemblerTemplateRepo class to substitute code pieces into output stream
+* macro assembler (new operator **.macro** in the input stream)
+* chav1961.purelib.basic.AssemblerTemplateRepo class to substitute code pieces into output stream
 
 **Avoid** using of java.io.PrintWriter and java.io.PrintStream with chav1961.purelib.streams.char2byte.AsmWriter, because both of these classes **suppress** I/O errors and you can loose any syntax exceptions in your assembler code (syntax exceptions in this byte code assembler are children of the java.io.IOException for compatibility reason).
 
@@ -176,6 +176,6 @@ Internationalization bases on existent Java internationalization classes, but ex
 * using [file system interfaces](https://github.com/chav1961/purelib/wiki#file-system-interface) to keep internationalizations
 * using annotations to automatic substitutions of the content and tool tips with the Swing components
 * supporting help system for the Swing applications
-* online change of the language and LocalChangeListener to listen change locale event
+* online change of the Locale and LocaleChangeListener to listen change locale events
 * internationalization entities hierarchy
 * using [Wiki Creole](http://wikicreole.org/) markup languange in the helps and tooltips
