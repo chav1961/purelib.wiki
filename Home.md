@@ -8,6 +8,7 @@ Pure Library project is a set fo useful classes I use in my own projects. To avo
 * [File system interface](https://github.com/chav1961/purelib/wiki#file-system-interface)
 * [SAX-styled JSON parser and deserializator](https://github.com/chav1961/purelib/wiki#sax-styled-json-parser-and-deserializator)
 * [Console command manager](https://github.com/chav1961/purelib/wiki#console-command-manager)
+* [Internationalization](https://github.com/chav1961/purelib/wiki#internationalization) package (since 0.0.2)
 
 ## Java byte code assembler
 
@@ -27,10 +28,11 @@ try(final ByteArrayOutputStream baos = new ByteArrayOutputStream();
 
 ````
 
-After writing all the class description to the AsmWriter, target byte stream will contain valid Java class according to [Java 1.7](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-4.html) specifications. You can pass content of the output stream into the **ClassLoader.defineClass** method directly. This ability allow you to use Java byte code assembler anywhere in your programs without using specific libraries and learning specific software. Available byte code assembly instructions and preudocommands are described [here](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax).
+After writing all the class description to the AsmWriter, target byte stream will contain valid Java class file according to [Java 1.7](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-4.html) specifications. You can pass content of the output stream into the **ClassLoader.defineClass** method directly. This ability allow you to use Java byte code assembler anywhere in your programs without using specific libraries and learning specific software. Available byte code assembly instructions and preudocommands are described [here](https://github.com/chav1961/purelib/wiki/Byte-code-assembler-syntax).
 
 Since 0.0.2 you can use a set of automation to simpify byte code assembler writing:
-* macro assembler (new operator.macro)
+* macro assembler (new operator .macro in the input stream)
+* AssemblerTemplateRepo class to substitute code pieces into output stream
 
 **Avoid** using of java.io.PrintWriter and java.io.PrintStream with chav1961.purelib.streams.char2byte.AsmWriter, because both of these classes **suppress** I/O errors and you can loose any syntax exceptions in your assembler code (syntax exceptions in this byte code assembler are children of the java.io.IOException for compatibility reason).
 
@@ -80,6 +82,8 @@ Example of using file system see below:
 
 ```
 This example copies content from two remote servers to the target server. Pay attention, that File system interface extends Closeable interface, so you can use it in the **try-with-resource**.
+
+Since 0.0.2 you can use FileSystemURLStreamHandler class to use any of the file systems in the URL-based access mechanism
 
 # SAX-styled JSON parser and deserializator
 
@@ -165,3 +169,13 @@ class PseudoCommandProcessor {
 Source of the console commands can be either console reader (for example, System.in), or usual string, so you can use console command manager not only for processing console input. 
 
 Pay attention, that **chav1961.purelib.basic.ConsoleCommandManager** implements java.lang.AutoCloseable interface, so you can use it in the **try-with-resource**
+
+## Internationalization
+
+Internationalization bases on existent Java internationalization classes, but extends it with the additional options:
+* using [file system interfaces](https://github.com/chav1961/purelib/wiki#file-system-interface) to keep internationalizations
+* using annotations to automatic substitutions of the content and tool tips with the Swing components
+* supporting help system for the Swing applications
+* online change of the language and LocalChangeListener to listen change locale event
+* internationalization entities hierarchy
+* using [Wiki Creole](http://wikicreole.org/) markup languange in the helps and tooltips
