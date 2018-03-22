@@ -1,1 +1,1 @@
-(c) 2016-2017 Alexander Chernomyrdin aka chav1961, Pure Library Wiki
+(c) 2016-2018 Alexander Chernomyrdin aka chav1961, Pure Library Wiki
