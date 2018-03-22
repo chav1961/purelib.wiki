@@ -16,7 +16,7 @@ A set of macro operators is:
 * [.choise/.of/.otherwise/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#choise-operator) - choise from alternatives
 * [.error](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#error-operator) - throwing macro exception
 * [.break](#.local_operator) and [.continue](#.local_operator) - controlling loop
-* [.exit](#.local_operator) - exit execution macros
+* [.exit](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#exit-operator) - exit execution macros
 * [.mend](#.local_operator) - the same last operator in the macro. Terminates macro definition
 
 Any other sequences in the lines are treated as *text* lines and will be simply passed to the output. A special construction 
