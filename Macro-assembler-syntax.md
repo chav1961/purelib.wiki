@@ -17,7 +17,7 @@ A set of macro operators is:
 * [.error](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#error-operator) - throwing macro exception
 * [.break](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#break-and-continue-operators) and [.continue](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#break-and-continue-operators) - controlling loop
 * [.exit](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#exit-operator) - exit execution macros
-* [.mend](#.local_operator) - the same last operator in the macro. Terminates macro definition
+* [.mend] - the same last operator in the macro. Terminates macro definition
 
 Any other sequences in the lines are treated as *text* lines and will be simply passed to the output. A special construction 
 **&name** in the lines is treated as macro *substitution* and replaces with the current value of the 'name' variable during transmission. Nested (recursive) substitutions are not supported. Name can be either macro parameter or macro local variable name. To separate variable name from the text continuation, a dot(.) can be used:
@@ -331,5 +331,5 @@ Key parameters skipped will either remain uninitalized when have no default valu
 
 ## additional remarks
 
-All the macros in the input stream are compiled to Java byte code and stored into the internal repository of the **AsmWriter** instance. After closing AsmWriter, all the compiled macros inside will be removed. To reuse these macros, you can call special method **AsmWriter.clone(OutputStream)** to create new **AsmWriter** instance with the predefined macros repository. You can also add a set of new macros into the cloned **AsmWriter** instance. They will be locally defined macros only and they will be removed from everywhere after closing cloned AsmWriter instance. Calling **AsmWriter.clone(OutputStream)** allow you to build any AsmWriter hierarchy in your program
+All the macros in the input stream are compiled to Java byte code and stored into the internal repository of the **AsmWriter** instance. After closing AsmWriter, all the compiled macros inside will be removed. To reuse these macros, you can call special method **AsmWriter.clone(OutputStream)** to create new **AsmWriter** instance with the currently defined macros repository. You can also add a set of new macros into the cloned **AsmWriter** instance. They will be locally defined macros only and they will be removed from everywhere after closing cloned AsmWriter instance. Calling **AsmWriter.clone(OutputStream)** allow you to build any AsmWriter hierarchy in your program
 
