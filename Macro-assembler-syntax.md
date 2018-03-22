@@ -14,7 +14,7 @@ A set of macro operators is:
 * [.if/.elseif/.else/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#if-operator) - conditionals
 * [.while/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#while-operator) and [.for/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#for-operator) - loops
 * [.choise/.of/.otherwise/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#choise-operator) - choise from alternatives
-* [.error](#.local_operator) - throwing macro exception
+* [.error](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#error-operator) - throwing macro exception
 * [.break](#.local_operator) and [.continue](#.local_operator) - controlling loop
 * [.exit](#.local_operator) - exit execution macros
 * [.mend](#.local_operator) - the same last operator in the macro. Terminates macro definition
@@ -39,7 +39,7 @@ Data types supported in the macro assembler are:
 * **int**  - is mapping to Java **long**
 * **real** - is mapping to Java **double**
 * **str** - is mapping to Java **char\[\]**
-* **bool** - is mapping to Java boolean
+* **bool** - is mapping to Java **boolean**
 
 Constants of the types are:
 
