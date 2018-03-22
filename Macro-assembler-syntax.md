@@ -8,12 +8,12 @@ in this implementation of the macro language are strongly typed.
 
 Syntax of the macro language is line-oriented. Every macro operator occupies own separate line in the input stream.
 A set of macro operators is:
-* [.macro](#.macro_operator) - macro description (the same first operator in the macro)
-* [.local](#.local_operator) - local macro variable definition
-* [.set](#.local_operator) - macro assignment operator
-* [.if/.elseif/.else/.end](#.local_operator) - conditionals
-* [.while/.end](#.local_operator) and [.for/.end](#.local_operator) - loops
-* [.choise/.of/.otherwise/.end](#.local_operator) - choise from alternatives
+* [.macro](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#macro_operator) - macro description (the same first operator in the macro)
+* [.local](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#local_operator) - local macro variable definition
+* [.set](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#set_operator) - macro assignment operator
+* [.if/.elseif/.else/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#if_operator) - conditionals
+* [.while/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#while__operator) and [.for/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#for_operator) - loops
+* [.choise/.of/.otherwise/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#choise_operator) - choise from alternatives
 * [.error](#.local_operator) - throwing macro exception
 * [.break](#.local_operator) and [.continue](#.local_operator) - controlling loop
 * [.exit](#.local_operator) - exit execution macros
