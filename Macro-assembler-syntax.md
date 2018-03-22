@@ -100,16 +100,17 @@ Expression can be any syntactically correct expression. It can contains constant
 
 Complete operator list, ordered by it's priority, is:
 
-|= operator |= result |= conv |= comment |
+| operator | result | conv | comment |
+| -------- | ------ | ---- | ------- |
 | -N | N | Y | negation |
 | N + N, N - N | N | Y | additions |
 | N * N, N / N, N % N | N |  Y | multiplications |
 | X # X | S |  Y | concatenation |
 | B ? X : X | X | Y | ternary operation |
-| X < X, X <= X, X > X, X >= X, X == X, X != X | B |  | comparison |
+| X &lt; X, X &lt;= X, X &gt; X, X &gt;= X, X == X, X != X | B |  | comparison |
 | !B | B | | logical NOT |
 | B && B | B | | logical AND |
-| B || B| B | | logical OR |
+| B \|\| B| B | | logical OR |
 
 Letter means:
 
