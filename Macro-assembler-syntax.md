@@ -15,7 +15,7 @@ A set of macro operators is:
 * [.while/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#while-operator) and [.for/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#for-operator) - loops
 * [.choise/.of/.otherwise/.end](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#choise-operator) - choise from alternatives
 * [.error](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#error-operator) - throwing macro exception
-* [.break](#.local_operator) and [.continue](#.local_operator) - controlling loop
+* [.break](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#break-and-continue-operators) and [.continue](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#break-and-continue-operators) - controlling loop
 * [.exit](https://github.com/chav1961/purelib/wiki/Macro-assembler-syntax#exit-operator) - exit execution macros
 * [.mend](#.local_operator) - the same last operator in the macro. Terminates macro definition
 
