@@ -9,6 +9,7 @@ Pure Library project is a set fo useful classes I use in my own projects. To avo
 * [SAX-styled JSON parser and deserializator](https://github.com/chav1961/purelib/wiki#sax-styled-json-parser-and-deserializator)
 * [Console command manager](https://github.com/chav1961/purelib/wiki#console-command-manager)
 * [Internationalization](https://github.com/chav1961/purelib/wiki#internationalization) package (since 0.0.2)
+* [Wiki Creole 1.0](http://wikicreole.org/) markup language support (since 0.0.2)
 
 ## Java byte code assembler
 
