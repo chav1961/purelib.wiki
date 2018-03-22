@@ -315,8 +315,8 @@ Macro call is *not strongly required* to quote **str** parameters. You must do i
 Any positional parameters can be *skipped* on the macro call:
 
 		catlist	,def,"=3"				// the same first parameter
-		catlist	abc,,"=3"				// the same first parameter
-		catlist	abc,def					// the same first parameter
+		catlist	abc,,"=3"				// the second parameter
+		catlist	abc,def					// the same last parameter
 		
 Positional parameters skipped will remain uninitialized (exists(...) will return **false** on it).
 
